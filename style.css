@@ -1,0 +1,59 @@
+/* Full-page, no-scroll layout */
+:root{
+  --bg-overlay: rgba(8,12,20,0.45);
+  --accent: #1e90ff;
+  --card-bg: rgba(255,255,255,0.92);
+  --text: #0b1a2b;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;overflow:hidden;background:#071126;color:var(--text)}
+.topnav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:40;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0));backdrop-filter: blur(6px)}
+.topnav .brand{font-weight:700}
+.topnav nav ul{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.topnav nav a{color:#eaf2ff;text-decoration:none;padding:10px 12px;border-radius:6px;opacity:0.95}
+.topnav nav a.active, .topnav nav a:hover{background:rgba(255,255,255,0.06);color:var(--accent)}
+
+.viewport{position:relative;height:100vh;width:100vw;overflow:hidden}
+.pages{display:flex;height:100vh;width:400vw;transition:transform 0.6s cubic-bezier(.2,.9,.2,1)}
+.page{position:relative;flex:0 0 100vw;height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 40px}
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.5) contrast(1.05)}
+.card{position:relative;z-index:5;max-width:1100px;width:100%;background:var(--card-bg);padding:28px;border-radius:14px;box-shadow:0 6px 30px rgba(8,12,30,0.35)}
+
+.profile{display:flex;gap:24px;align-items:center}
+.profile-img{width:210px;height:210px;border-radius:10px;object-fit:cover;flex:0 0 210px}
+.profile-info h1{margin:0;font-size:22px}
+.profile-info h2{margin:6px 0;color:#4b586a;font-weight:600}
+.bio{margin-top:12px;line-height:1.5;color:#152433}
+
+.education .school{margin-bottom:18px}
+.education h3{margin:0}
+.school-logo{margin-top:10px;width:150px;height:auto}
+
+.achievements-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:center}
+.achievements-grid img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+
+.family-grid{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+.family-member{width:31%;display:flex;flex-direction:column;align-items:center}
+.family-member img{width:100%;height:auto;border-radius:8px;object-fit:cover}
+.member-desc{margin-top:10px;text-align:center}
+
+.pager{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;background:transparent;display:flex;align-items:center;gap:12px}
+.pager button{background:var(--accent);border:none;color:#fff;padding:10px 14px;border-radius:8px;cursor:pointer;box-shadow:0 6px 18px rgba(30,144,255,0.18)}
+.pager .page-indicator{color:#dbeeff;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:8px}
+
+.footer-note{position:fixed;right:14px;bottom:10px;color:#a9bfd6;font-size:12px;z-index:30}
+
+/* Small screens adjust */
+@media (max-width:900px){
+  .profile{flex-direction:column;align-items:center;text-align:center}
+  .profile-img{width:160px;height:160px}
+  .achievements-grid{grid-template-columns:repeat(2,1fr)}
+  .family-grid{flex-direction:column}
+  .family-member{width:100%}
+}
+
+@media (max-width:520px){
+  .topnav{padding:0 12px}
+  .card{padding:18px;border-radius:10px}
+  .achievements-grid img{height:120px}
+}
